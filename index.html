@@ -1,0 +1,158 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senchik Bio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <main class="bio-card">
+    <header class="hero">
+      <div class="avatar-wrap">
+        <img id="profilePhoto" class="profile-photo" src="assets/profile.jpg" alt="Фото профиля" />
+      </div>
+      <h1 id="profileName">Senchik</h1>
+      <p id="heroLead" class="hero-lead">
+        Senchik , человек под пседвонимом , который занимается ботами в телеграм, скриптами на всякие разные игры и сайтами
+      </p>
+    </header>
+
+    <nav class="menu">
+      <button class="menu-btn active" data-target="about">Кто такой Senchik</button>
+      <button class="menu-btn" data-target="projects">Проекты Senchik</button>
+      <button class="menu-btn" data-target="track">Любимый трек</button>
+    </nav>
+
+    <div class="panel-stage">
+      <section id="about" class="panel active">
+        <h2>Кто такой Senchik</h2>
+        <p id="aboutText">
+          Senchik , человек под пседвонимом , который занимается ботами в телеграм, скриптами на всякие разные игры и сайтами
+        </p>
+      </section>
+
+      <section id="projects" class="panel">
+        <h2>Проекты Senchik</h2>
+        <div class="project-grid">
+          <a id="shopBotCard" class="project-card" href="https://t.me/example_shop_bot" target="_blank" rel="noopener noreferrer">
+            <span id="shopBotName" class="project-name">Shop Bot</span>
+            <span id="shopBotDesc" class="project-desc">Каталог и оформление заказов</span>
+          </a>
+        </div>
+        <p class="hint">Нажми на карточку, чтобы открыть бота в Telegram.</p>
+      </section>
+
+      <section id="track" class="panel">
+        <h2>Любимый трек</h2>
+        <div class="track-card">
+          <p class="track-label">Сюда вставляешь свой трек, и посетители смогут слушать его прямо на сайте.</p>
+          <p class="track-file-note">Загрузи файл в папку проекта, например `tracks/my-track.mp3`, и укажи путь в админке.</p>
+
+          <audio id="favoriteTrack" preload="metadata">
+            <source id="favoriteTrackSource" src="tracks/Lil_Peep.mp3" type="audio/mpeg" />
+          </audio>
+
+          <div class="track-controls">
+            <button id="trackPlayPauseBtn" class="media-btn is-active" type="button" aria-label="Включить или поставить на паузу">
+              <span class="media-dot"><span class="icon-play"></span></span>
+            </button>
+            <button id="trackStopBtn" class="media-btn" type="button" aria-label="Выключить трек">
+              <span class="media-dot"><span class="icon-stop"></span></span>
+            </button>
+          </div>
+
+          <div class="track-volume">
+            <label for="trackVolume">Громкость</label>
+            <input id="trackVolume" type="range" min="0" max="1" step="0.01" value="0.8" />
+          </div>
+          <p id="trackState" class="hint">Трек остановлен.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <div id="adminModal" class="admin-modal hidden">
+    <div class="admin-overlay" id="adminOverlay"></div>
+    <section class="admin-shell">
+      <div class="admin-head">
+        <h2>Admin Console</h2>
+        <button id="closeAdminBtn" class="menu-btn">Закрыть</button>
+      </div>
+
+      <div id="adminLogin" class="admin-login">
+        <p class="admin-note">Вход только для администратора.</p>
+        <div class="field">
+          <label for="adminPassword">Пароль</label>
+          <div class="password-wrap">
+            <input id="adminPassword" type="password" placeholder="Введите пароль" />
+            <button id="togglePasswordBtn" type="button" class="eye-btn" aria-label="Показать пароль" aria-pressed="false">Показать</button>
+          </div>
+        </div>
+        <button id="adminEnterBtn" class="menu-btn">Войти</button>
+        <p id="adminError" class="admin-error"></p>
+      </div>
+
+      <div id="adminControls" class="admin-controls hidden">
+        <div class="admin-grid">
+          <div class="field">
+            <label for="adminProfileName">Имя профиля</label>
+            <input id="adminProfileName" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="adminBotName">Название бота</label>
+            <input id="adminBotName" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="adminPhotoSrc">Путь к фото профиля</label>
+            <input id="adminPhotoSrc" type="text" placeholder="assets/profile.jpg" />
+          </div>
+
+          <div class="field span-2">
+            <label for="adminHeroLead">Текст под именем</label>
+            <textarea id="adminHeroLead" rows="3"></textarea>
+          </div>
+
+          <div class="field span-2">
+            <label for="adminAboutText">Текст блока "Кто такой Senchik"</label>
+            <textarea id="adminAboutText" rows="4"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="adminBotDesc">Описание бота</label>
+            <input id="adminBotDesc" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="adminBotLink">Ссылка на бота Telegram</label>
+            <input id="adminBotLink" type="url" placeholder="https://t.me/your_bot" />
+          </div>
+
+          <div class="field span-2">
+            <label for="adminTrackSrc">Путь к файлу трека</label>
+            <input id="adminTrackSrc" type="text" placeholder="tracks/my-track.mp3 или https://site.com/track.mp3" />
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button id="previewBtn" class="menu-btn">Предпросмотр</button>
+          <button id="saveBtn" class="menu-btn">Сохранить</button>
+          <button id="discardBtn" class="menu-btn">Отменить</button>
+          <button id="resetBtn" class="menu-btn">Сбросить</button>
+          <button id="logoutBtn" class="menu-btn">Выйти</button>
+        </div>
+        <p id="adminStatus" class="admin-status"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
